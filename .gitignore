@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.jsonl
+*.log
+.env
+.claude/
+.codex/
+resultado*.txt
+informe*.txt
+diagnostico*.txt
