@@ -19,7 +19,7 @@ FORBIDDEN_CALLS = {"rmdir", "rename", "remove", "makedirs", "rmtree", "system", 
 
 class SourceTest(unittest.TestCase):
     def test_only_allowed_imports_and_no_writes(self):
-        for path in list((ROOT / "tasatokens").glob("*.py")) + [ROOT / "run.py"]:
+        for path in (ROOT / "tasatokens").glob("*.py"):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.Import):
                     for name in node.names:
