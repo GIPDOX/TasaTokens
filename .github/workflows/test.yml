@@ -16,5 +16,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
-      - if: runner.os == 'Windows'
-        run: .\tasatokens.cmd --project . --lang en
+      - run: python -m tasatokens --project . --lang en
+      - run: python -m pip install .
+      - run: tasatokens --version
