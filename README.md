@@ -14,7 +14,7 @@ Cada recomendación lleva su **techo de ahorro**: lo máximo que podría ahorrar
 
 ## Así funciona
 
-![Demo de TasaTokens: informe y comparación](docs/demo/demo-es.gif)
+![Demo de TasaTokens: informe y comparación](https://raw.githubusercontent.com/GIPDOX/TasaTokens/main/docs/demo/demo-es.gif)
 
 *Datos simulados de ejemplo.*
 
@@ -111,7 +111,7 @@ Each recommendation comes with a **savings ceiling** computed from your logs: th
 
 Read-only, no network, no dependencies (Python 3.9+ standard library). It never shows prompts, replies, code or command arguments.
 
-![TasaTokens demo: report and comparison](docs/demo/demo-en.gif)
+![TasaTokens demo: report and comparison](https://raw.githubusercontent.com/GIPDOX/TasaTokens/main/docs/demo/demo-en.gif)
 
 *Simulated example data.*
 
@@ -122,8 +122,8 @@ tasatokens --lang en --days 60 --project ~/my-project
 tasatokens --lang en compare --before 2026-11-20
 ```
 
-Without installing: inside the repo folder, use `python -m tasatokens` (`py -m tasatokens` on Windows). The report is in English unless your system is set to Spanish; `--lang en` forces it. Optional short rules for your `CLAUDE.md`: [docs/rules.md](docs/rules.md).
+Without installing: inside the repo folder, use `python -m tasatokens` (`py -m tasatokens` on Windows). The report is in English unless your system is set to Spanish; `--lang en` forces it. Optional short rules for your `CLAUDE.md`: [docs/rules.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/rules.md).
 
 ## Licencia / License
 
-MIT. Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). En [docs/analisis.md](docs/analisis.md) está el análisis de las 20 herramientas del catálogo, en [docs/reglas.md](docs/reglas.md) unas reglas breves opcionales ([inglés](docs/rules.md)) y en [docs/privacidad.md](docs/privacidad.md) cómo reducir lo que Claude Code y Codex envían.
+MIT. Ver [THIRD_PARTY_NOTICES.md](https://github.com/GIPDOX/TasaTokens/blob/main/THIRD_PARTY_NOTICES.md). En [docs/analisis.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/analisis.md) está el análisis de las 20 herramientas del catálogo, en [docs/reglas.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/reglas.md) unas reglas breves opcionales ([inglés](https://github.com/GIPDOX/TasaTokens/blob/main/docs/rules.md)) y en [docs/privacidad.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/privacidad.md) cómo reducir lo que Claude Code y Codex envían.
