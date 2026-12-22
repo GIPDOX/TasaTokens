@@ -1,30 +1,55 @@
 name: publish
-# Se lanza al subir una etiqueta vX.Y.Z. Publica en PyPI con "trusted publishing":
-# PyPI verifica que la peticion viene de este repo y de este flujo, sin ninguna clave guardada.
+# Publica en PyPI con "trusted publishing": PyPI verifica que la petición viene de este repo
+# y de este flujo, sin ninguna clave guardada. Se lanza de dos formas:
+#  - al cambiar la versión en tasatokens/__init__.py en main (crea la etiqueta y la release);
+#  - al subir a mano una etiqueta vX.Y.Z.
 on:
   push:
+    branches: [main]
+    paths: ["tasatokens/__init__.py"]
     tags: ["v*"]
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      publish: ${{ steps.v.outputs.publish }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: La etiqueta coincide con la version del paquete
-        run: python -c "import sys, tasatokens; sys.exit(0 if 'v' + tasatokens.__version__ == '${{ github.ref_name }}' else 'version distinta')"
+      - name: Versión y si hay que publicar
+        id: v
+        run: |
+          V=$(python -c "import tasatokens; print(tasatokens.__version__)")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            [ "${GITHUB_REF_NAME}" = "v$V" ] || { echo "La etiqueta no coincide con la versión $V"; exit 1; }
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif git rev-parse -q --verify "refs/tags/v$V" >/dev/null; then
+            echo "v$V ya está publicada; nada que hacer."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: python -m unittest discover -s tests
       - run: python -m pip install build
+        if: steps.v.outputs.publish == 'true'
       - run: python -m build
+        if: steps.v.outputs.publish == 'true'
       - uses: actions/upload-artifact@v6
+        if: steps.v.outputs.publish == 'true'
         with:
           name: dist
           path: dist/
   pypi:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -36,7 +61,7 @@ jobs:
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
   release:
-    needs: pypi
+    needs: [build, pypi]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -45,14 +70,15 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Crear la release en GitHub (o adjuntar los paquetes si ya existe)
+      - name: Crear la etiqueta y la release en GitHub (o adjuntar los paquetes si ya existe)
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.build.outputs.version }}
         run: |
-          if gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "${{ github.ref_name }}" dist/* --clobber --repo "${{ github.repository }}"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber --repo "${{ github.repository }}"
           else
-            gh release create "${{ github.ref_name }}" dist/* --repo "${{ github.repository }}" \
-              --title "TasaTokens ${{ github.ref_name }}" \
-              --notes "Instalación: \`pipx install tasatokens\`. Novedades y límites en el README."
+            gh release create "$TAG" dist/* --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+              --title "TasaTokens $TAG" \
+              --notes "Instalación: \`pipx install tasatokens\` (actualizar: \`pipx upgrade tasatokens\`). Cambios en el historial de commits."
           fi
