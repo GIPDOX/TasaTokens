@@ -1,6 +1,5 @@
 """Detecta herramientas de ahorro instaladas y valora si estan sirviendo."""
 import os
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -128,7 +127,7 @@ def verdict(f):
     if f.ceiling is not None:
         parts.append(_("Lo que puede tocar pesa como mucho un %.1f %% de tu consumo.") % f.ceiling)
     if f.before and f.after:
-        (nb, cb, _unused), (na, ca, _unused) = f.before, f.after
+        (nb, cb), (na, ca) = f.before[:2], f.after[:2]
         if nb >= 5 and na >= 5:
             change = 100.0 * (ca - cb) / cb if cb else 0
             parts.append(_("Contexto medio por petición: %s antes, %s después (%+.0f %%; indicio, no prueba: "
