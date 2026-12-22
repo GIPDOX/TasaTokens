@@ -79,7 +79,9 @@ def recommendations(data, profile, project, findings):
         add(big * 0.7, _("Evita salidas enormes de comandos"),
             _("%d salidas de más de %s caracteres pesan %s") % (p.big_outputs["calls"], fmt(analyze.BIG_OUTPUT), _pct(big)),
             _("Una salida grande se paga en cada petición posterior de la sesión."),
-            _("Filtra en el propio comando (| tail -n 50, Select-Object -Last 50, --since 10m). Context Mode y "
+            _("Filtra en el propio comando (| tail -n 50, Select-Object -Last 50, --since 10m). En Claude Code "
+            "puedes bajar el tope con BASH_MAX_OUTPUT_LENGTH (30.000 caracteres por defecto) y "
+            "MAX_MCP_OUTPUT_TOKENS (25.000 tokens) en el bloque env de settings.json. Context Mode y "
             "Headroom apuntan a esto, pero en pruebas ajenas encarecieron: solo tras compararlos."))
 
     if p.mean_entry > 35_000:
@@ -109,7 +111,8 @@ def recommendations(data, profile, project, findings):
         idle = [n for n in servers if has[tool] and n not in used and not any(t.matches(n) for t in flagged)]
         if idle:
             add(1.0, _("Desactiva servidores MCP que no usas (%s)") % tool,
-                _("sus definiciones ocupan contexto en cada petición"),
+                _("ocupan contexto en cada petición: sus definiciones, o al menos sus nombres si la búsqueda de "
+                  "herramientas está activa"),
                 _("Sin uso en el periodo: %s.") % ", ".join(c.clean(n, 30) for n in sorted(idle)[:6]),
                 _("Quítalos de la configuración o actívalos solo en los proyectos que los necesitan."))
 
