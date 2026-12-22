@@ -1,6 +1,6 @@
 """Catalogo de herramientas de ahorro conocidas y lo que dicen las pruebas sobre ellas.
 
-Revisado el 28-11-2026. Las cifras de pruebas ajenas son orientativas: ver docs/análisis.md.
+Revisado el 22-12-2026. Las cifras de pruebas ajenas son orientativas: ver docs/análisis.md.
 """
 import re
 from dataclasses import dataclass
@@ -49,6 +49,9 @@ TOOLS = (
          r"understand[-_ ]?anything", ("lectura", "busqueda"), False, "Grafo de conocimiento; el primer análisis gasta muchos tokens."),
     Tool("repomix", "Repomix", _GH + "yamadashy/repomix", "codigo", r"repomix",
          ("lectura",), False, "Empaqueta el repo; mal configurado gasta más que leer lo justo."),
+    Tool("token-savior", "Token Savior", _GH + "Mibayy/token-savior", "codigo", r"token[-_ ]?savior",
+         ("lectura", "busqueda"), False,
+         "MCP de navegación de código y memoria, con hooks opcionales. Sus cifras son del autor: el banco de pruebas no es público y retiró una medición en la que casi no se usaban sus herramientas."),
     Tool("claude-mem", "Claude Mem", _GH + "thedotmack/claude-mem", "memoria", r"claude[-_ ]?mem(?![a-z])",
          (), False, "Memoria entre sesiones con un segundo agente que toma notas (también consume)."),
     Tool("agentmemory", "Agent Memory", _GH + "rohitg00/agentmemory", "memoria", r"agent[-_ ]?memory",

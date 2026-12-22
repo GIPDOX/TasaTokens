@@ -62,6 +62,12 @@ Fecha: 27-11-2026. Revisión estática (README, licencias y partes del código) 
 | 19 | [Codeburn](https://github.com/getagentseal/codeburn) | Detecta archivos releídos, MCP sin uso y `CLAUDE.md` inflado | **Idea clave** para la auditoría | MIT |
 | 20 | [ccstatusline](https://github.com/sirmalloc/ccstatusline) | Avisos de caché fría o perdida | Opcional | MIT |
 
+### Añadidas después
+
+| Repo | Qué es | Por qué está | Licencia |
+|---|---|---|---|
+| [Token Savior](https://github.com/Mibayy/token-savior) | MCP de navegación de código y memoria, con hooks opcionales que compactan salidas de Bash | Muy citado en 2026. Sus cifras son del autor: el banco de pruebas no es público y retiró una medición de agosto de 2026 en la que casi no se llamaban sus herramientas. TasaTokens lo detecta para medir tu caso. | MIT |
+
 ## 3. Por qué TasaTokens mide en vez de comprimir
 
 La primera idea fue combinar lo mejor de estas herramientas en una sola. Al medir con sesiones reales de un usuario intensivo de Claude Code, la mayor parte del gasto era releer el contexto de sesiones muy largas, seguido de las respuestas del propio agente. Las salidas de comandos eran una parte pequeña, así que un compresor de salidas apenas podía ahorrar: lo que pesaba era la longitud de las sesiones.

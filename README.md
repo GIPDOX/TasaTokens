@@ -5,7 +5,7 @@
 TasaTokens lee tus sesiones en tu propio equipo y responde con tus números:
 
 - **Dónde se te van los tokens:** el contexto que arrastras, las respuestas del agente, las salidas de comandos, la lectura de ficheros…
-- **Qué herramientas de ahorro tienes instaladas** (RTK, Context Mode, Caveman, Serena, CodeGraph, Claude Mem… 20 en total) y si las estás usando.
+- **Qué herramientas de ahorro tienes instaladas** (RTK, Context Mode, Caveman, Serena, CodeGraph, Claude Mem, Token Savior… 21 en total) y si las estás usando.
 - **Qué te recomendaría, ordenado por impacto:** herramientas, pero también hábitos y configuración (`/clear`, `/effort`, subagentes, un `CLAUDE.md` más corto, skills propias, MCP que sobran).
 
 Cada recomendación lleva su **techo de ahorro**: lo máximo que podría ahorrarte, calculado con tus registros. Si las salidas de tests suponen el 3 % de tu consumo, ningún compresor de salidas te ahorrará más de un 3 %.
@@ -104,7 +104,7 @@ Usan datos simulados; nunca leen tus registros.
 TasaTokens reads your local Claude Code and Codex session logs and tells you, with your own numbers:
 
 - where your tokens go (carried context, agent replies, tool outputs, file reads…);
-- which of 20 known token-saving tools you have installed (RTK, Context Mode, Caveman, Serena, CodeGraph, Claude Mem…) and whether you actually use them;
+- which of 21 known token-saving tools you have installed (RTK, Context Mode, Caveman, Serena, CodeGraph, Claude Mem, Token Savior…) and whether you actually use them;
 - what to change, ranked by impact, including habits and settings (`/clear`, `/effort`, subagents, a shorter `CLAUDE.md`, your own skills, unused MCP servers).
 
 Each recommendation comes with a **savings ceiling** computed from your logs: the most it could save you.
@@ -126,4 +126,4 @@ Without installing: inside the repo folder, use `python -m tasatokens` (`py -m t
 
 ## Licencia / License
 
-MIT. Ver [THIRD_PARTY_NOTICES.md](https://github.com/GIPDOX/TasaTokens/blob/main/THIRD_PARTY_NOTICES.md). En [docs/analisis.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/analisis.md) está el análisis de las 20 herramientas del catálogo, en [docs/reglas.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/reglas.md) unas reglas breves opcionales ([inglés](https://github.com/GIPDOX/TasaTokens/blob/main/docs/rules.md)) y en [docs/privacidad.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/privacidad.md) cómo reducir lo que Claude Code y Codex envían.
+MIT. Ver [THIRD_PARTY_NOTICES.md](https://github.com/GIPDOX/TasaTokens/blob/main/THIRD_PARTY_NOTICES.md). En [docs/analisis.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/analisis.md) está el análisis de las herramientas del catálogo, en [docs/reglas.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/reglas.md) unas reglas breves opcionales ([inglés](https://github.com/GIPDOX/TasaTokens/blob/main/docs/rules.md)) y en [docs/privacidad.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/privacidad.md) cómo reducir lo que Claude Code y Codex envían.
