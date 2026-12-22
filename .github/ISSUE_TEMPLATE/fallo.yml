@@ -1,0 +1,28 @@
+name: Fallo / Bug
+description: Algo no se lee bien o el informe dice algo raro / Something is misread or the report looks wrong
+labels: [fallo]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No pegues el informe completo si tiene nombres de proyectos o comandos que no quieras publicar.
+        Don't paste the full report if it has project or command names you don't want to make public.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasa / What happens
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: tasatokens --version, sistema y versión de Python / OS and Python version
+      placeholder: "0.2.0, Windows 11, Python 3.13"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Salida de `tasatokens diagnose` / Output of `tasatokens diagnose`
+      description: Solo muestra la estructura de los registros, sin contenido. / It shows only the log structure, no content.
+      render: text

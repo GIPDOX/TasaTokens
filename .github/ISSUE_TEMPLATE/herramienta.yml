@@ -1,0 +1,23 @@
+name: Herramienta para el catálogo / Catalog tool
+description: Propón una herramienta de ahorro de tokens para detectar / Suggest a token-saving tool to detect
+labels: [catálogo]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Repositorio / Repository
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Cómo se instala / How it is installed
+      description: MCP, plugin, skill, hook, proxy… y con qué nombre aparece. / MCP, plugin, skill, hook, proxy… and the name it shows up with.
+    validations:
+      required: true
+  - type: textarea
+    id: pruebas
+    attributes:
+      label: Pruebas de ahorro que conozcas / Savings evidence you know of
+      description: Mejor si son de terceros y miden el coste total. / Ideally third-party, measuring total cost.
