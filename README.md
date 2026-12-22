@@ -30,17 +30,17 @@ En el ejemplo, lo que más pesa es la longitud de las sesiones. Tras empezar a c
 
 ## Requisitos
 
-Python 3.9 o superior, en Windows, Linux o macOS. Sin dependencias.
+Python 3.9 o superior, en Windows, Linux o macOS. Sin dependencias. Para leer las sesiones comprimidas de Codex (`.jsonl.zst`) hace falta Python 3.14 o superior.
 
 ## Instalación
 
 Con [pipx](https://pipx.pypa.io) (recomendado: lo instala aislado y crea el comando `tasatokens`):
 
 ```bash
-pipx install git+https://github.com/GIPDOX/TasaTokens
+pipx install tasatokens
 ```
 
-O con pip: `pip install git+https://github.com/GIPDOX/TasaTokens`. Las dos formas necesitan tener git instalado.
+O con pip: `pip install tasatokens`. Para actualizar: `pipx upgrade tasatokens`. La versión en desarrollo, desde GitHub: `pipx install git+https://github.com/GIPDOX/TasaTokens` (necesita git).
 
 **Sin instalar nada:** descarga el repo y, dentro de la carpeta, usa `python -m tasatokens` en lugar de `tasatokens`. En Windows sirve `py -m tasatokens`. Así funciona también en un servidor por SSH.
 
@@ -53,6 +53,7 @@ tasatokens compare --before 2026-11-20       # ¿mejoró algo desde que cambié 
 tasatokens compare --sessions abc123 def456  # misma tarea con y sin un cambio
 tasatokens usage --by session                # consumo por sesión, día, proyecto o modelo
 tasatokens --lang en                         # informe en inglés
+tasatokens --json > informe.json             # el mismo informe en datos, para guardarlo o compararlo
 ```
 
 El informe sale en español si tu sistema está en español y en inglés en cualquier otro caso; `--lang es` o `--lang en` lo fuerzan.
@@ -76,7 +77,7 @@ Para guardar el informe en un fichero: `tasatokens > informe.txt`.
 - La parte de respuestas del agente es un máximo: no siempre se conserva el razonamiento de turnos anteriores.
 - Las herramientas que actúan por hook o proxy (RTK, Headroom) no dejan rastro de uso en los registros.
 - Los formatos de registro no son una interfaz estable y el catálogo envejece: revisa las fechas.
-- Las sesiones de Codex comprimidas (`.zst`) no se leen; se avisa.
+- Las sesiones de Codex comprimidas (`.zst`) solo se leen con Python 3.14 o superior; con versiones anteriores se avisa de cuántas faltan.
 
 ## Proyectos parecidos
 
@@ -109,17 +110,18 @@ TasaTokens reads your local Claude Code and Codex session logs and tells you, wi
 
 Each recommendation comes with a **savings ceiling** computed from your logs: the most it could save you.
 
-Read-only, no network, no dependencies (Python 3.9+ standard library). It never shows prompts, replies, code or command arguments.
+Read-only, no network, no dependencies (Python 3.9+ standard library; compressed Codex sessions need 3.14+). It never shows prompts, replies, code or command arguments.
 
 ![TasaTokens demo: report and comparison](https://raw.githubusercontent.com/GIPDOX/TasaTokens/main/docs/demo/demo-en.gif)
 
 *Simulated example data.*
 
 ```bash
-pipx install git+https://github.com/GIPDOX/TasaTokens
+pipx install tasatokens
 tasatokens --lang en                          # report for the last 30 days
 tasatokens --lang en --days 60 --project ~/my-project
 tasatokens --lang en compare --before 2026-11-20
+tasatokens --lang en --json > report.json     # the same report as data
 ```
 
 Without installing: inside the repo folder, use `python -m tasatokens` (`py -m tasatokens` on Windows). The report is in English unless your system is set to Spanish; `--lang en` forces it. Optional short rules for your `CLAUDE.md`: [docs/rules.md](https://github.com/GIPDOX/TasaTokens/blob/main/docs/rules.md).
