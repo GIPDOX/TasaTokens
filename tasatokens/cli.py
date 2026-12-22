@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from datetime import datetime, timedelta
 
@@ -23,6 +24,7 @@ def parser():
     sub = p.add_subparsers(dest="command")
     r = sub.add_parser("report", help=_("informe y recomendaciones (por defecto)"))
     r.add_argument("--project", default=".", help=_("carpeta del proyecto para revisar instrucciones y MCP"))
+    r.add_argument("--json", action="store_true", help=_("el mismo informe en JSON, para guardarlo o compararlo"))
     k = sub.add_parser("compare", help=_("antes y después de una fecha, o dos sesiones"))
     group = k.add_mutually_exclusive_group(required=True)
     group.add_argument("--before", metavar="AAAA-MM-DD", help=_("fecha del cambio"))
@@ -68,7 +70,10 @@ def main(argv=None):
     since = (today - timedelta(days=args.days - 1)).astimezone()
     data = logs.load(args.tool, since)
     if args.command == "report":
-        sys.stdout.write(advise.report(data, args.project, args.days))
+        if args.json:
+            sys.stdout.write(json.dumps(advise.as_dict(data, args.project, args.days), ensure_ascii=False, indent=2) + "\n")
+        else:
+            sys.stdout.write(advise.report(data, args.project, args.days))
     elif args.command == "compare":
         if args.before:
             sys.stdout.write(compare.by_date(data, args.before))

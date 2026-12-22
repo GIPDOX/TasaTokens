@@ -50,6 +50,21 @@ class ReportTest(Sandbox):
             cli.main(["--project", str(self.project)])
         self.assertIn("RECOMENDACIONES", out.getvalue())
 
+    def test_json_matches_text_report(self):
+        import contextlib
+        import io
+        import json
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.main(["--json", "--project", str(self.project)])
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["profile"]["sessions"], 8)
+        self.assertIn("rtk", [t["id"] for t in result["tools"]])
+        titles = [r["title"] for r in result["recommendations"]]
+        text = self.report()
+        for title in titles:
+            self.assertIn(title, text)
+        self.assertNotIn(str(self.project), out.getvalue())  # sin rutas completas
+
 
 
 class CliTest(unittest.TestCase):

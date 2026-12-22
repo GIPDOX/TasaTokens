@@ -1,7 +1,7 @@
 """Informe principal: perfil, herramientas instaladas y recomendaciones ordenadas por impacto."""
 from pathlib import Path
 
-from . import analyze, audit, detect
+from . import __version__, analyze, audit, detect, i18n
 from . import common as c
 from .usage import fmt
 from .i18n import _, N_
@@ -196,6 +196,34 @@ def report(data, project, days):
     out.append(_("Para saber si algo funciona de verdad: `tasatokens compare --before AAAA-MM-DD`."))
     out.append(_notes(data))
     return "\n".join(out) + "\n"
+
+
+def as_dict(data, project, days):
+    """Lo mismo que el informe, en datos: para guardarlo, compararlo o juntar varios equipos a mano.
+
+    Contiene lo mismo que el informe de texto (nombres de herramientas, MCP y comandos frecuentes),
+    nada más: ni rutas completas ni contenido de las sesiones.
+    """
+    p = analyze.build(data, days)
+    findings = detect.assess(project, data, p) if p.total else []
+    out = {"tasatokens": __version__, "days": days, "language": i18n.LANG,
+           "files": {"claude": data.stats["claude_files"], "codex": data.stats["codex_files"],
+                     "codex_compressed_skipped": data.stats["compressed_skipped"]}}
+    if not p.total:
+        out["profile"] = None
+        return out
+    out["profile"] = {
+        "sessions": p.sessions, "subagent_sessions": p.subagent_sessions, "requests": p.requests,
+        "mean_context": int(p.mean_context), "mean_entry": int(p.mean_entry), "max_context": p.max_context,
+        "cost_share_pct": {k: round(p.share(p.cost[k]), 2) for k in ("read", "write", "new", "out")},
+        "outputs": {k: {"cost_share_pct": round(p.share(v["cost"]), 2), "calls": v["calls"], "tokens": v["tokens"]}
+                    for k, v in sorted(p.by_category.items(), key=lambda kv: -kv[1]["cost"])},
+    }
+    out["tools"] = [{"id": f.tool.id, "name": f.tool.name, "kind": f.tool.kind, "sources": list(f.sources),
+                     "uses": f.uses, "verdict": f.verdict} for f in findings]
+    out["recommendations"] = [{"score": round(rank, 2), "title": title, "impact": impact, "why": why, "how": how}
+                              for rank, title, impact, why, how in recommendations(data, p, project, findings)]
+    return out
 
 
 def _notes(data):

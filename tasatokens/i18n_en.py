@@ -226,6 +226,7 @@ EN = {
     "Gestor de tareas para agentes; no comprime tokens.": "Task tracker for agents; does not compress tokens.",
     "Planes en Markdown; su SKILL.md pesa ~42 KB cuando se carga.": "Plans in Markdown; its SKILL.md is ~42 KB when loaded.",
     "Medición; no añade contexto.": "Metering; adds no context.",
+    "el mismo informe en JSON, para guardarlo o compararlo": "the same report as JSON, to save or compare it",
     "MCP de navegación de código y memoria, con hooks opcionales. Sus cifras son del autor: el banco de pruebas no es público y retiró una medición en la que casi no se usaban sus herramientas.": "Code-navigation and memory MCP, with optional hooks. Its figures come from the author: the benchmark is not public, and a measurement where its tools were barely used was withdrawn.",
     "Muestra el contexto usado; no añade contexto.": "Shows the context in use; adds no context.",
     "Barra de estado; no añade contexto.": "Status line; adds no context.",
