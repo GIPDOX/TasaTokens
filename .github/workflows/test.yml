@@ -8,14 +8,18 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
-        python: ["3.10", "3.13"]
+        python: ["3.10", "3.13", "3.14"]
+        include:
+          - os: macos-latest
+            python: "3.14"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python -m tasatokens --project . --lang en
+      - run: python -m tasatokens --project . --json
       - run: python -m pip install .
       - run: tasatokens --version
