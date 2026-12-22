@@ -1,7 +1,8 @@
 import unittest
+import json
 
 from helpers import NOW, Sandbox, lines
-from tasatokens import logs, usage
+from tasatokens import common, logs, usage
 
 SECRET = "TEXTO-PRIVADO-123"
 
@@ -91,6 +92,25 @@ class CodexTest(Sandbox):
         self.rollout("a-hija", [meta("h", forked_from_id="p"), old, new])
         data = logs.load("codex")
         self.assertEqual(sum(r.new + r.read for r in data.requests), 300)
+
+    def test_compressed_rollouts(self):
+        folder = self.codex / "sessions" / "2026" / "01" / "01"
+        event = count((100, 60, 10, 110), (100, 60, 10, 110))
+        self.rollout("doble", [meta("doble"), event])
+        folder.joinpath("rollout-doble.jsonl.zst").write_bytes(b"no se lee: hay copia sin comprimir")
+        text = "\n".join(json.dumps(i) for i in [meta("z"), event]) + "\n"
+        target = folder / "rollout-z.jsonl.zst"
+        if common.zstd_available():
+            from compression import zstd
+            target.write_bytes(zstd.compress(text.encode("utf-8")))
+            data = logs.load("codex")
+            self.assertEqual(sorted(r.session for r in data.requests), ["doble", "z"])
+            self.assertEqual(data.stats["compressed_skipped"], 0)
+        else:
+            target.write_bytes(b"\x28\xb5\x2f\xfd")
+            data = logs.load("codex")
+            self.assertEqual([r.session for r in data.requests], ["doble"])
+            self.assertEqual(data.stats["compressed_skipped"], 1)
 
     def test_tools_mcp_and_skills(self):
         call = {"type": "response_item", "timestamp": NOW, "payload": {

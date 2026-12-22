@@ -76,10 +76,27 @@ def recent(path, since):
         return False
 
 
-def jsonl(path, stats):
-    """Recorre un .jsonl línea a línea; cuenta lo que no se puede leer."""
+def zstd_available():
+    """Python 3.14+ trae zstd en la biblioteca estándar; antes no hay forma de leer .zst sin dependencias."""
     try:
-        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+        from compression import zstd  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def open_text(path):
+    """Abre un registro como texto; los .zst (Codex) se descomprimen al vuelo si Python lo permite."""
+    if str(path).endswith(".zst"):
+        from compression import zstd
+        return zstd.open(path, "rt", encoding="utf-8", errors="replace")
+    return open(path, "r", encoding="utf-8", errors="replace")
+
+
+def jsonl(path, stats):
+    """Recorre un .jsonl (o .jsonl.zst) línea a línea; cuenta lo que no se puede leer."""
+    try:
+        with open_text(path) as handle:
             for line in handle:
                 if not line.strip():
                     continue

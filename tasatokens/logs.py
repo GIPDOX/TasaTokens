@@ -311,33 +311,38 @@ def _codex_fork(meta):
 
 def _first_line_is_fork(path):
     try:
-        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+        with c.open_text(path) as handle:
             item = json.loads(handle.readline())
         return _codex_fork(c.as_dict(item.get("payload")))
-    except (OSError, ValueError, AttributeError, RecursionError):
+    except (OSError, EOFError, ValueError, AttributeError, RecursionError):
         return False
 
 
 def load_codex(data, since=None):
     base = c.codex_dir()
-    files = {}
+    files, can_unzip = {}, c.zstd_available()
     for folder in ("sessions", "archived_sessions"):
         root = base / folder
         if root.is_dir():
             for path in root.rglob("rollout-*.jsonl*"):
                 if not c.recent(path, since):
                     continue
-                if path.name.endswith(".zst"):
-                    if not path.with_suffix("").exists():
+                if path.name.endswith(".jsonl.zst"):
+                    key = path.name[:-4]
+                    if key in files or path.with_suffix("").exists():
+                        continue  # ya está la versión sin comprimir
+                    if can_unzip:
+                        files[key] = path
+                    else:
                         data.stats["compressed_skipped"] += 1
                 elif path.suffix == ".jsonl":
-                    files.setdefault(path.name, path)
+                    files[path.name] = path  # la versión sin comprimir manda
     # Primero las sesiones originales: las derivadas copian su historial.
     ordered = sorted(files.values(), key=lambda p: (_first_line_is_fork(p), p.name))
     snapshots, call_ids = set(), set()
     for path in ordered:
         data.stats["codex_files"] += 1
-        session, project, model, fork = path.stem, "?", "?", False
+        session, project, model, fork = path.name.split(".jsonl")[0], "?", "?", False
         previous, calls, seen_meta, timeline = None, {}, False, None
         for item in c.jsonl(path, data.stats):
             kind, payload = item.get("type"), c.as_dict(item.get("payload"))

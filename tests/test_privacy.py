@@ -9,7 +9,7 @@ from unittest import mock
 from helpers import NOW, ROOT, Sandbox, lines, write
 from tasatokens import cli
 
-ALLOWED = {"locale", "statistics", "argparse", "collections", "dataclasses", "datetime", "json", "os", "pathlib",
+ALLOWED = {"compression", "locale", "statistics", "argparse", "collections", "dataclasses", "datetime", "json", "os", "pathlib",
            "re", "sys", "tomllib", "tasatokens"}
 WRITES = {"write_text", "write_bytes", "unlink", "mkdir", "replace"}
 WRITERS = set()  # tasatokens no escribe nada
@@ -37,7 +37,7 @@ class SourceTest(unittest.TestCase):
                         self.assertNotIn(name, WRITES, "%s: %s" % (path.name, name))
                     if name == "open":
                         modes = [a.value for a in node.args[1:2] if isinstance(a, ast.Constant)]
-                        self.assertTrue(all(m in ("r", "rb") for m in modes), path.name)
+                        self.assertTrue(all(m in ("r", "rb", "rt") for m in modes), path.name)  # "rt": lectura de .zst
 
 
 class RuntimeTest(Sandbox):

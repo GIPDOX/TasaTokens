@@ -64,7 +64,7 @@ def notes(data):
     s, out = data.stats, []
     out.append(_("Ficheros leídos: Claude %d, Codex %d.") % (s["claude_files"], s["codex_files"]))
     if s["compressed_skipped"]:
-        out.append(_("AVISO: %d sesiones de Codex comprimidas (.zst) no se han leído.") % s["compressed_skipped"])
+        out.append(_("AVISO: %d sesiones de Codex comprimidas (.zst) no se han leído; para leerlas hace falta Python 3.14 o posterior.") % s["compressed_skipped"])
     if s["bad_lines"] or s["bad_files"]:
         out.append(_("AVISO: %d líneas y %d ficheros ilegibles.") % (s["bad_lines"], s["bad_files"]))
     return "\n".join(out) + "\n"

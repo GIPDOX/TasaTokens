@@ -199,5 +199,5 @@ def _notes(data):
     s = data.stats
     text = _("Ficheros leídos: Claude %d, Codex %d.") % (s["claude_files"], s["codex_files"])
     if s["compressed_skipped"]:
-        text += _(" AVISO: %d sesiones de Codex comprimidas no leídas.") % s["compressed_skipped"]
+        text += _(" AVISO: %d sesiones de Codex comprimidas no leídas (hace falta Python 3.14+).") % s["compressed_skipped"]
     return text
