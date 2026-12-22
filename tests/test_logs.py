@@ -154,6 +154,18 @@ class DiagnoseTest(Sandbox):
         self.assertIn("output_tokens:int", text)
         self.assertNotIn(SECRET, text)
 
+    def test_codex_structure_only(self):
+        folder = self.codex / "sessions" / "2026" / "01" / "01"
+        say = {"type": "response_item", "timestamp": NOW, "payload": {"type": "message", "content": SECRET}}
+        lines(folder / "rollout-a.jsonl", [meta("a", cli_version="0.200.0"), say,
+                                            count((10, 0, 1, 11), (10, 0, 1, 11))])
+        from tasatokens import diagnose
+        text = diagnose.report()
+        self.assertIn("event_msg/token_count", text)
+        self.assertIn("0.200.0", text)
+        self.assertIn("last_token_usage:", text)
+        self.assertNotIn(SECRET, text)
+
 
 class LabelTest(unittest.TestCase):
     def test_labels(self):

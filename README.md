@@ -86,7 +86,7 @@ Hay muchas herramientas para medir el consumo (ccusage, Codeburn, tokstat, Token
 ## Otros comandos
 
 - `audit`: revisión detallada de instrucciones, MCP, skills, salidas grandes, relecturas y ajustes de privacidad.
-- `diagnose`: estructura de tus registros, sin contenido. Útil para informar de un fallo de lectura.
+- `diagnose`: estructura de tus registros de Claude Code y Codex (tipos de evento, claves, versión), sin contenido. Útil para informar de un fallo de lectura.
 
 ## Pruebas
 
