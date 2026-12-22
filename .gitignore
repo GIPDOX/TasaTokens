@@ -8,3 +8,6 @@ __pycache__/
 resultado*.txt
 informe*.txt
 diagnostico*.txt
+dist/
+*.egg-info/
+build/
